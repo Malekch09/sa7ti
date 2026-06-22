@@ -1,0 +1,33 @@
+syntax = "proto3";
+package appointments;
+service AppointmentService {
+  rpc ScheduleAppointment (ScheduleAppointmentRequest) returns (Appointment);
+  rpc CheckDoctorAvailability (CheckAvailabilityRequest) returns (AvailabilityResponse);
+  rpc CompleteAppointment (CompleteAppointmentRequest) returns (Appointment);
+  rpc GetAppointment (GetAppointmentRequest) returns (Appointment);
+}
+message ScheduleAppointmentRequest {
+  string patientId = 1;
+  string doctorName = 2;
+  string dateTime = 3;
+}
+message CheckAvailabilityRequest {
+  string doctorName = 1;
+  string dateTime = 2;
+}
+message AvailabilityResponse {
+  bool available = 1;
+}
+message CompleteAppointmentRequest {
+  string id = 1;
+}
+message GetAppointmentRequest {
+  string id = 1;
+}
+message Appointment {
+  string id = 1;
+  string patientId = 2;
+  string doctorName = 3;
+  string dateTime = 4;
+  string status = 5;
+}

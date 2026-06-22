@@ -1,0 +1,28 @@
+syntax = "proto3";
+package billing;
+service BillingService {
+  rpc GenerateBill (GenerateBillRequest) returns (Bill);
+  rpc GetBillsByPatient (GetBillsRequest) returns (BillList);
+  rpc PayBill (PayBillRequest) returns (Bill);
+}
+message GenerateBillRequest {
+  string patientId = 1;
+  string appointmentId = 2;
+  double amount = 3;
+}
+message GetBillsRequest {
+  string patientId = 1;
+}
+message PayBillRequest {
+  string id = 1;
+}
+message Bill {
+  string id = 1;
+  string patientId = 2;
+  string appointmentId = 3;
+  double amount = 4;
+  string status = 5;
+}
+message BillList {
+  repeated Bill bills = 1;
+}
