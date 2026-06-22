@@ -1,0 +1,4 @@
+Se7ti is a distributed hospital/clinic management system built using a microservices architecture.
+It simulates a real-world healthcare backend system where different services operate independently and communicate through gRPC, Kafka, and an API Gateway.
+
+The system is designed to manage patients, appointments, and billing in a scalable and decoupled way.
